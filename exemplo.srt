@@ -1,0 +1,39 @@
+1
+00:00:01,000 --> 00:00:04,000
+Hello, welcome to our English learning session.
+
+2
+00:00:05,000 --> 00:00:08,000
+Today we will practice common conversations.
+
+3
+00:00:09,000 --> 00:00:12,000
+Let's start with basic greetings and introductions.
+
+4
+00:00:13,000 --> 00:00:16,000
+How are you doing today? I hope you're doing well.
+
+5
+00:00:17,000 --> 00:00:20,000
+Learning a new language takes time and practice.
+
+6
+00:00:21,000 --> 00:00:24,000
+Don't worry if you make mistakes, it's part of learning.
+
+7
+00:00:25,000 --> 00:00:28,000
+The most important thing is to keep trying.
+
+8
+00:00:29,000 --> 00:00:32,000
+Practice makes perfect, as they say.
+
+9
+00:00:33,000 --> 00:00:36,000
+Let's continue with some useful phrases.
+
+10
+00:00:37,000 --> 00:00:40,000
+Thank you for joining today's lesson.

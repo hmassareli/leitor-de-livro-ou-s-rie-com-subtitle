@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Leitor de Áudio com Legendas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>🎧 Leitor com Legendas SRT</h1>
+      <div class="header-actions">
+        <label class="file-btn" title="Carregar mídia (áudio ou vídeo)">
+          <input
+            id="audioInput"
+            type="file"
+            accept="audio/mpeg,audio/mp3,audio/wav,audio/x-m4a,audio/mp4,video/mp4,video/webm,video/x-m4v,video/quicktime"
+            hidden
+          />
+          <span>+ Mídia</span>
+        </label>
+        <label class="file-btn" title="Carregar legenda SRT">
+          <input id="srtInput" type="file" accept=".srt" hidden />
+          <span>+ Legenda</span>
+        </label>
+        <button
+          id="exportVocabBtn"
+          class="ghost-btn"
+          title="Exportar vocabulário"
+        >
+          Exportar CSV
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="player-panel card" aria-label="Player de Áudio">
+        <div class="dropzones">
+          <div id="audioDrop" class="dropzone" data-type="media">
+            <p>
+              <strong>Arraste</strong> ou clique para carregar <br />
+              áudio (MP3/WAV/M4A) ou vídeo (MP4/WebM)
+            </p>
+          </div>
+          <div id="srtDrop" class="dropzone" data-type="srt">
+            <p>
+              <strong>Arraste</strong> ou clique para carregar <br />
+              arquivo de legenda (.srt)
+            </p>
+          </div>
+        </div>
+        <div
+          id="videoContainer"
+          class="video-container"
+          aria-label="Pré-visualização de vídeo"
+          hidden
+        >
+          <video id="media" preload="metadata"></video>
+        </div>
+        <!-- Usamos um elemento <video> genérico (id="media") para tocar tanto áudio quanto vídeo. -->
+        <video id="mediaAudioFallback" preload="metadata" hidden></video>
+        <div class="controls">
+          <button id="playPauseBtn" class="primary">▶️</button>
+          <button id="backBtn" title="Voltar 10s" class="ghost-sm">
+            ⏪ 10s
+          </button>
+          <button id="forwardBtn" title="Avançar 10s" class="ghost-sm">
+            10s ⏩
+          </button>
+          <label class="speed-label"
+            >Vel:
+            <select id="speedSelect" aria-label="Velocidade">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="1.75">1.75x</option>
+              <option value="2">2x</option>
+            </select></label
+          >
+          <div class="time-display">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          </div>
+        </div>
+        <input
+          type="range"
+          id="seekBar"
+          min="0"
+          value="0"
+          step="0.01"
+          aria-label="Linha do tempo"
+        />
+        <div id="currentSubtitle" class="subtitle-live" aria-live="polite">
+          Carregue a legenda...
+        </div>
+      </section>
+
+      <section class="vocab-panel card" aria-label="Vocabulário Salvo">
+        <div class="panel-header">
+          <h2>📚 Vocabulário</h2>
+          <input
+            id="vocabSearch"
+            type="search"
+            placeholder="Filtrar..."
+            aria-label="Buscar vocabulário"
+          />
+        </div>
+        <ul id="vocabList" class="vocab-list" aria-live="polite"></ul>
+        <p id="emptyVocabMsg" class="empty-msg">Nenhum item salvo ainda.</p>
+      </section>
+    </main>
+
+    <div id="selectionTooltip" class="tooltip" role="dialog" aria-hidden="true">
+      <div class="tooltip-content">
+        <div class="tooltip-text">
+          <div class="original" id="tooltipOriginal"></div>
+          <div class="translated" id="tooltipTranslated">Traduzindo...</div>
+        </div>
+        <div class="tooltip-actions">
+          <button
+            id="addToVocabBtn"
+            class="small-btn"
+            title="Adicionar ao vocabulário"
+          >
+            ＋
+          </button>
+          <button id="speakBtn" class="small-btn" title="Ouvir pronúncia">
+            🔊
+          </button>
+          <button id="closeTooltipBtn" class="small-btn" title="Fechar">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notifications" class="notifications" aria-live="assertive"></div>
+
+    <template id="vocabItemTemplate">
+      <li class="vocab-item">
+        <div class="words">
+          <span class="orig"></span>
+          <span class="arrow">→</span>
+          <span class="trans"></span>
+        </div>
+        <div class="meta">
+          <time class="date"></time>
+          <button class="remove-btn" title="Remover">🗑️</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
